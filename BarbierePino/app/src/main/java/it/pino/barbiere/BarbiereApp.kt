@@ -2,6 +2,7 @@ package it.pino.barbiere
 
 import android.app.Application
 import it.pino.barbiere.data.ArchivioFile
+import it.pino.barbiere.data.GestoreAbilitazione
 import it.pino.barbiere.data.Repository
 import it.pino.barbiere.data.backup.ImpostazioniBackup
 import it.pino.barbiere.data.StatoAvvio
@@ -21,10 +22,13 @@ class BarbiereApp : Application() {
         private set
     lateinit var impostazioniBackup: ImpostazioniBackup
         private set
+    lateinit var abilitazione: GestoreAbilitazione
+        private set
 
     override fun onCreate() {
         super.onCreate()
         impostazioniBackup = ImpostazioniBackup(this)
+        abilitazione = GestoreAbilitazione(this)
         // Il backup automatico di Android salva da solo questa cartella (vedi res/xml/regole_*).
         archivio = ArchivioFile(File(filesDir, "barbiere"))
         repository = Repository(archivio)

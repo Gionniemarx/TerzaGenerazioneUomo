@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Ricerca clienti anche nella rubrica (chiesto alla prima prenotazione) -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- Solo all'attivazione: lettura della lista degli account abilitati (GestoreAbilitazione) -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- Promemoria ai clienti (Admin › Promemoria): SMS, scelta della SIM, notifiche, allarme dell'invio -->
     <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />

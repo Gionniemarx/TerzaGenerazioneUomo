@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import it.pino.barbiere.BarbiereApp
+import it.pino.barbiere.data.StatoAbilitazione
 import it.pino.barbiere.domain.Promemoria
 import it.pino.barbiere.domain.Turno
 import it.pino.barbiere.model.CanalePromemoria
@@ -41,6 +42,7 @@ class RicevitorePromemoria : BroadcastReceiver() {
         val repo = app.repository
         val imp = repo.config.value.promemoria
         if (!imp.attivo) return
+        if (app.abilitazione.stato.value != StatoAbilitazione.ABILITATA) return // app non attivata: nessun invio
         val oggi = LocalDate.now()
         val voci = InvioPromemoria.elenco(repo, oggi, turno, Promemoria.oraInvio(imp, turno))
         if (voci.isEmpty()) return

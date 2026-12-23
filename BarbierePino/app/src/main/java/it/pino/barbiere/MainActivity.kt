@@ -15,7 +15,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import it.pino.barbiere.data.StatoAbilitazione
 import it.pino.barbiere.data.StatoAvvio
+import it.pino.barbiere.ui.SchermataAbilitazione
 import it.pino.barbiere.ui.LocalRepository
 import it.pino.barbiere.ui.Navigazione
 import it.pino.barbiere.ui.SchermataBenvenuto
@@ -26,12 +28,15 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         leggiApertura(intent)
-        val repository = (application as BarbiereApp).repository
+        val app = application as BarbiereApp
+        val repository = app.repository
         setContent {
             TemaBarbiere {
                 CompositionLocalProvider(LocalRepository provides repository) {
                     val avvio by repository.avvio.collectAsState()
-                    when (avvio) {
+                    val abilitazione by app.abilitazione.stato.collectAsState()
+                    if (abilitazione != StatoAbilitazione.ABILITATA) SchermataAbilitazione(app.abilitazione)
+                    else when (avvio) {
                         StatoAvvio.PRONTO -> Navigazione()
                         StatoAvvio.PRIMO_AVVIO -> SchermataBenvenuto()
                         StatoAvvio.CARICAMENTO -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
