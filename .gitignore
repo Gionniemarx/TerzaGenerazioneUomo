@@ -1,0 +1,22 @@
+# APK e archivi compilati: non vanno nel repository
+*.apk
+*.aab
+*.zip
+
+# Segreti: chiave di firma e password (restano solo su questo PC)
+keystore.properties
+firma/
+*.jks
+*.keystore
+
+# Liste private
+email_abilitate.txt
+
+# File generati e locali
+.gradle/
+.kotlin/
+.idea/
+build/
+local.properties
+*.iml
+.DS_Store

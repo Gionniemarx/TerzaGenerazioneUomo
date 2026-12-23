@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Ricerca clienti anche nella rubrica (chiesto alla prima prenotazione) -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- Promemoria ai clienti (Admin › Promemoria): SMS, scelta della SIM, notifiche, allarme dell'invio -->
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <!--
+        Backup automatico di Android nell'account Google del telefono: salva solo la cartella
+        dei dati (files/barbiere), circa una volta al giorno; su un telefono nuovo i dati tornano
+        da soli quando si installa l'app con lo stesso account.
+        regole_backup = Android 8-11, regole_estrazione = Android 12 e successivi.
+        AgenteBackup annota solo quando avviene (fullBackupOnly = resta il backup automatico).
+    -->
+    <application
+        android:name=".BarbiereApp"
+        android:allowBackup="true"
+        android:backupAgent=".data.backup.AgenteBackup"
+        android:fullBackupOnly="true"
+        android:fullBackupContent="@xml/regole_backup"
+        android:dataExtractionRules="@xml/regole_estrazione"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Barbiere">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Invio dei promemoria; dopo riavvio, aggiornamento o cambio d'ora riprogramma l'allarme -->
+        <receiver
+            android:name=".promemoria.RicevitorePromemoria"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <!-- Condivisione della copia zip (WhatsApp, email, Drive…) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.copie"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/percorsi_condivisi" />
+        </provider>
+    </application>
+</manifest>

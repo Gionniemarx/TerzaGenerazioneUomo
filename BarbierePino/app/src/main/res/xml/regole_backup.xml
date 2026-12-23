@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Backup automatico (Android 8-11): solo i dati di Terza Generazione Uomo, niente preferenze del telefono -->
+<full-backup-content>
+    <include domain="file" path="barbiere/" />
+</full-backup-content>

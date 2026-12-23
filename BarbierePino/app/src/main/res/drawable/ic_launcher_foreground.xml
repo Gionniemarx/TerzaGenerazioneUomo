@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ciuffo stilizzato: primo piano dell'icona adattiva (108x108, zona sicura r=33) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="6.44" android:translateY="8.08" android:scaleX="0.82" android:scaleY="0.82">
+        <path android:fillColor="#FFF0E0BE" android:pathData="M38 86 C28 64 34 40 56 30 C66 25 78 24 84 30 C88 35 84 41 79 39 C80 34 74 33 68 36 C58 41 52 52 52 64 C52 72 54 79 57 86 Z" />
+        <path android:fillColor="#FFF0E0BE" android:pathData="M55 86 C52 74 55 62 63 55 C69 50 77 49 81 53 C76 54 71 58 69 64 C67 71 68 79 70 86 Z" />
+        <path android:fillColor="#FFF0E0BE" android:pathData="M69 86 C69 79 71 73 76 70 C79 68 83 69 84 72 C80 73 78 77 78 81 L79 86 Z" />
+    </group>
+</vector>

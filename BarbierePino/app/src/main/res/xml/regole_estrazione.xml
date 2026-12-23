@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Backup automatico (Android 12+): nel cloud Google e nel trasferimento a un telefono nuovo -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="barbiere/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="barbiere/" />
+    </device-transfer>
+</data-extraction-rules>
