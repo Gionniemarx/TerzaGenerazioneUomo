@@ -109,7 +109,7 @@ Priorità: eccezione (ferie / chiusura / orario speciale) > festivo > settimana 
   di account di Android (`AccountManager.newChooseAccountIntent`, niente Google Cloud/OAuth), un account
   Google abilitato. Liste di **impronte** SHA-256 (`"terza-generazione-uomo:" + email minuscola`), mai le email:
   `Abilitazione.INTERNI` nell'app (gestore, vale anche offline) + lista online nel Gist secret di Gionniemarx
-  `abilitati-terza-generazione-uomo.txt`, letta **solo all'attivazione** (unico uso di INTERNET). Attivazione
+  (un solo file, letto con il link `/raw` senza nome del file), letta **solo all'attivazione** (unico uso di INTERNET). Attivazione
   in SharedPreferences (fuori dal backup: su un telefono nuovo si riattiva); a ogni avvio si controlla che
   l'account sia ancora sul telefono. Nessuna revoca a distanza di chi è già attivo. "Chiedi accesso" apre una
   mail a gionniemarx@gmail.com. Impronte nuove con `strumenti/impronta-email.ps1`. Logica in

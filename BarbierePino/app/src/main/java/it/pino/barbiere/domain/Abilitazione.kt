@@ -11,9 +11,12 @@ import java.security.MessageDigest
  */
 object Abilitazione {
 
-    /** Lista online (Gist secret dell'account Gionniemarx): si legge solo all'attivazione. */
+    /**
+     * Lista online (Gist secret dell'account Gionniemarx): si legge solo all'attivazione.
+     * Senza nome del file: con un solo file nel Gist dà sempre l'ultima versione, qualunque nome abbia.
+     */
     const val INDIRIZZO_LISTA =
-        "https://gist.githubusercontent.com/Gionniemarx/6b604e54da0adec82750f8cea199c967/raw/abilitati-terza-generazione-uomo.txt"
+        "https://gist.githubusercontent.com/Gionniemarx/6b604e54da0adec82750f8cea199c967/raw"
 
     /** A chi chiedere l'accesso dalla schermata di blocco. */
     const val EMAIL_RICHIESTE = "gionniemarx@gmail.com"
