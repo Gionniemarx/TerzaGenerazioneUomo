@@ -112,7 +112,10 @@ Priorità: eccezione (ferie / chiusura / orario speciale) > festivo > settimana 
   (un solo file, letto con il link `/raw` senza nome del file), letta **solo all'attivazione** (unico uso di INTERNET). Attivazione
   in SharedPreferences (fuori dal backup: su un telefono nuovo si riattiva); a ogni avvio si controlla che
   l'account sia ancora sul telefono. Nessuna revoca a distanza di chi è già attivo. "Chiedi accesso" apre una
-  mail a gionniemarx@gmail.com. Impronte nuove con `strumenti/impronta-email.ps1`. Logica in
+  mail a gionniemarx@gmail.com. Impronte nuove con `strumenti/impronta-email.ps1` oppure da **Admin › Accessi**, scheda visibile solo se
+  l'app è attivata con gionniemarx@gmail.com (`Abilitazione.gestore`): aggiunge/toglie righe nel Gist via API GitHub
+  (OkHttp, `data/ListaOnline.kt`) con un token "gist" incollato dal gestore sul suo telefono (SharedPreferences
+  "accessi", mai nell'APK). Nel Gist solo impronta + nome dopo il #. Logica in
   `domain/Abilitazione.kt` (`AbilitazioneTest`), Android in `data/GestoreAbilitazione.kt`, `ui/SchermataAbilitazione.kt`.
 - Test JUnit della logica in `app/src/test/.../LogicaTest.kt`.
 

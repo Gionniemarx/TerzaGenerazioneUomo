@@ -15,8 +15,8 @@ android {
         applicationId = "it.pino.barbiere"
         minSdk = 26
         targetSdk = 34
-        versionCode = 9
-        versionName = "1.7"
+        versionCode = 10
+        versionName = "1.8"
     }
     // Chiave dedicata (firma/barbiere-pino.jks, password in keystore.properties, entrambi fuori da git).
     // Debug e release usano la stessa chiave, così una versione si installa sopra l'altra
@@ -61,6 +61,8 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.8.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.2")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    // Admin › Accessi: modifica della lista degli abilitati (Gist) con l'API di GitHub
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
 }

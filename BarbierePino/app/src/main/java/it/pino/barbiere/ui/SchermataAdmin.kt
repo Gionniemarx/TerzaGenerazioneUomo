@@ -58,7 +58,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import it.pino.barbiere.BarbiereApp
 import it.pino.barbiere.data.Repository
+import it.pino.barbiere.domain.Abilitazione
 import it.pino.barbiere.domain.Festivi
 import it.pino.barbiere.domain.Orari
 import it.pino.barbiere.model.Appuntamento
@@ -78,7 +80,12 @@ private val formatoBreve = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 @Composable
 fun SchermataAdmin() {
     var scheda by rememberSaveable { mutableStateOf(0) }
-    val schede = listOf("Servizi", "Postazioni", "Orari", "Chiusure", "Promemoria", "Backup")
+    // "Accessi" solo se l'app è attivata con l'account del gestore (gionniemarx@gmail.com)
+    val app = LocalContext.current.applicationContext as BarbiereApp
+    val gestore = remember { Abilitazione.gestore(app.abilitazione.emailAttivata) }
+    val schede = listOf("Servizi", "Postazioni", "Orari", "Chiusure", "Promemoria", "Backup") +
+        (if (gestore) listOf("Accessi") else emptyList())
+    if (scheda >= schede.size) scheda = 0
     Column {
         ScrollableTabRow(selectedTabIndex = scheda, edgePadding = 16.dp) {
             schede.forEachIndexed { i, titolo ->
@@ -86,12 +93,13 @@ fun SchermataAdmin() {
             }
         }
         Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
-            when (scheda) {
-                0 -> AdminServizi()
-                1 -> AdminPostazioni()
-                2 -> AdminOrari()
-                3 -> AdminChiusure()
-                4 -> AdminPromemoria()
+            when (schede[scheda]) {
+                "Servizi" -> AdminServizi()
+                "Postazioni" -> AdminPostazioni()
+                "Orari" -> AdminOrari()
+                "Chiusure" -> AdminChiusure()
+                "Promemoria" -> AdminPromemoria()
+                "Accessi" -> AdminAccessi(app.listaOnline)
                 else -> AdminBackup()
             }
         }
