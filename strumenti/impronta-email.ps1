@@ -5,7 +5,7 @@
 #   .\strumenti\impronta-email.ps1            (chiede l'email)
 #
 # Deve dare lo stesso risultato di Abilitazione.impronta nell'app: non cambiare il prefisso.
-param([string[]]$Email)
+param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Email)
 
 if (-not $Email) { $Email = @(Read-Host "Email da abilitare") }
 
